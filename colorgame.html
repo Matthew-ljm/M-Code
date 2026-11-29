@@ -218,11 +218,21 @@
         }
 
         .btn-back {
-            background-color: var(--gray-600);
+            position: absolute;
+            top: 15px;
+            left: 16px;
+            background-color: rgba(108, 117, 125, 0.5);
+            border-radius: 999px;
+            min-width: auto;
+            padding: 8px 20px;
+            font-size: 14px;
+            z-index: 10;
+            transition: background-color 0.3s ease;
         }
 
         .btn-back:hover {
-            background-color: var(--gray-800);
+            background-color: rgba(108, 117, 125, 0.75);
+            transform: none;
         }
 
         .result {
@@ -263,6 +273,13 @@
                 min-width: 120px;
                 font-size: 14px;
             }
+            .btn-back {
+                top: 10px;
+                left: 10px;
+                padding: 6px 14px;
+                min-width: auto;
+                font-size: 13px;
+            }
             .game-grid {
                 max-width: 95%;
                 gap: 4px;
@@ -272,6 +289,7 @@
 </head>
 <body>
     <div class="game-container">
+        <button id="back-btn" class="btn btn-back hidden">←返回</button>
         <div class="game-header">
             <div class="level-info">
                 <span>关卡: <span id="current-level">1</span>/10</span>
@@ -287,7 +305,6 @@
             <button id="start-btn" class="btn">开始游戏</button>
             <button id="next-btn" class="btn btn-success hidden" disabled>下一关</button>
             <button id="restart-btn" class="btn btn-danger hidden">重新开始</button>
-            <button id="back-btn" class="btn btn-back hidden">←返回</button>
         </div>
 
         <div id="result" class="result"></div>
