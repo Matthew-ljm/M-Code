@@ -328,6 +328,14 @@
         .option-description p {
             margin-bottom: 5px;
         }
+        .option-sha256 {
+            font-size: 12px;
+            color: #9aa2af;
+            font-family: "Consolas", "SFMono-Regular", monospace;
+            word-break: break-all;
+            line-height: 1.5;
+            margin-bottom: 8px;
+        }
         .download-confirm {
             margin-top: 22px;
             padding: 12px 38px;
@@ -633,7 +641,7 @@
     <div class="container">
         <header class="hero">
             <h1 id="heroTitle" title="点击查看软件说明">课程表进度条</h1>
-            <p>多版本可选 · Windows / 统信 UOS</p>
+            <p>多版本可选 · Windows / 统信 UOS / Android</p>
         </header>
         <h2 class="section-title">版本列表 <span class="count" id="versionCount"></span></h2>
         <div class="version-grid" id="versionGrid"></div>
@@ -657,6 +665,7 @@
                     <button type="button" class="md-hint-btn option-md-hint" data-md-note="v320" title="查看 Windows 版说明" hidden><img src="icon/提示.png" alt="Windows 版说明"></button>
                     <div class="exe-icon">EXE</div>
                     <div class="option-title">Windows 版</div>
+                    <div class="option-sha256"></div>
                     <div class="option-description">
                         <p>适用于 Windows 系统</p>
                         <p>安装包格式：.exe</p>
@@ -665,16 +674,28 @@
                 <div class="option" data-value="uos">
                     <button type="button" class="md-hint-btn option-md-hint" data-md-note="v320uos" title="查看统信 UOS 版说明" hidden><img src="icon/提示.png" alt="统信 UOS 版说明"></button>
                     <div class="exe-icon">ZIP</div>
-                    <div class="option-title">统信 UOS 版</div>
+                    <div class="option-title">统信 UOS 版（程序压缩包）</div>
+                    <div class="option-sha256"></div>
                     <div class="option-description">
                         <p>适用于统信 UOS 系统</p>
                         <p>压缩包格式：.zip</p>
+                    </div>
+                </div>
+                <div class="option" data-value="uos-elf">
+                    <button type="button" class="md-hint-btn option-md-hint" data-md-note="" title="查看统信 UOS ELF 版说明" hidden><img src="icon/提示.png" alt="统信 UOS ELF 版说明"></button>
+                    <div class="exe-icon">ELF</div>
+                    <div class="option-title">统信 UOS 版（程序安装包）</div>
+                    <div class="option-sha256"></div>
+                    <div class="option-description">
+                        <p>适用于统信 UOS 系统</p>
+                        <p>可执行文件格式：ELF</p>
                     </div>
                 </div>
                 <div class="option" data-value="android">
                     <button type="button" class="md-hint-btn option-md-hint" data-md-note="v323android" title="查看 Android 版说明" hidden><img src="icon/提示.png" alt="Android 版说明"></button>
                     <div class="exe-icon">APK</div>
                     <div class="option-title">Android 版</div>
+                    <div class="option-sha256"></div>
                     <div class="option-description">
                         <p>适用于 Android 系统（大屏版）</p>
                         <p>安装包格式：.apk</p>
@@ -700,7 +721,7 @@
         { name: "课程表进度条 v3.2.0", platform: "windows", ext: "exe/7z", date: "2026-11-08", special: "platform", platformKey: "v320", mdNote: "v320", linuxTag: true, desc: "内测版本，点击卡片后选择平台下载。" },
         { name: "课程表进度条 v3.2.1", platform: "windows", ext: "exe/7z", date: "2026-11-08", special: "platform", platformKey: "v321", mdNote: "v321", linuxTag: true, desc: "内测版本，点击卡片后选择平台下载。" },
         { name: "课程表进度条 v3.2.2", platform: "windows", ext: "exe/7z", date: "2026-11-11", special: "platform", platformKey: "v322", mdNote: "v322", linuxTag: true, desc: "内测版本，点击卡片后选择平台下载。" },
-        { name: "课程表进度条 v3.2.3", platform: "windows", ext: "exe/7z/apk", date: "2026-11-30", special: "platform", platformKey: "v323", mdNote: "v323", linuxTag: true, androidTag: true, desc: "最新正式版本，提供 Windows、统信 UOS 与 Android 三个版本，点击卡片后选择平台下载。" }
+        { name: "课程表进度条 v3.2.3", platform: "windows", ext: "exe/7z/elf/apk", date: "2026-11-30", special: "platform", platformKey: "v323", mdNote: "v323", linuxTag: true, androidTag: true, desc: "最新正式版本，提供 Windows、统信 UOS 与 Android 三个平台版本，点击卡片后选择平台下载。" }
     ];
     const mdNoteUrls = {
         v216: "https://test.m-code.top/class-schedule/Win/CHANGELOG-v2.1.6.md",
@@ -721,8 +742,8 @@
             title: "选择课程表进度条 v2.1.6 版本",
             titleHintNote: "v216",
             optionDetails: {
-                windows: { icon: "EXE", desc: ["适用于 Windows 系统", "安装包格式：.exe"] },
-                uos: { icon: "ZIP", desc: ["适用于统信 UOS 系统", "压缩包格式：.zip"] }
+                windows: { icon: "EXE", desc: ["适用于 Windows 系统", "安装包格式：.exe"], sha256: "" },
+                uos: { icon: "ZIP", desc: ["适用于统信 UOS 系统", "压缩包格式：.zip"], sha256: "" }
             },
             downloads: {
                 windows: "https://gitee.com/matthew-ljm/class-schedule/releases/download/v2.1.6/ClassSchedule-v2.1.6-Windows-Installer.exe",
@@ -732,7 +753,7 @@
         v320: {
             title: "选择课程表进度条 v3.2.0 版本",
             optionDetails: {
-                windows: { icon: "EXE", desc: ["适用于 Windows 系统", "安装包格式：.exe"] },
+                windows: { icon: "EXE", desc: ["适用于 Windows 系统", "安装包格式：.exe"], sha256: "" },
                 uos: { icon: "7Z", desc: ["适用于统信 UOS 系统", "压缩包格式：.7z"] }
             },
             optionHintNotes: {
@@ -747,7 +768,7 @@
         v321: {
             title: "选择课程表进度条 v3.2.1 版本",
             optionDetails: {
-                windows: { icon: "EXE", desc: ["适用于 Windows 系统", "安装包格式：.exe"] },
+                windows: { icon: "EXE", desc: ["适用于 Windows 系统", "安装包格式：.exe"], sha256: "" },
                 uos: { icon: "7Z", desc: ["适用于统信 UOS 系统", "压缩包格式：.7z"] }
             },
             optionHintNotes: {
@@ -762,7 +783,7 @@
         v322: {
             title: "选择课程表进度条 v3.2.2 版本",
             optionDetails: {
-                windows: { icon: "EXE", desc: ["适用于 Windows 系统", "安装包格式：.exe"] },
+                windows: { icon: "EXE", desc: ["适用于 Windows 系统", "安装包格式：.exe"], sha256: "" },
                 uos: { icon: "7Z", desc: ["适用于统信 UOS 系统", "压缩包格式：.7z"] }
             },
             optionHintNotes: {
@@ -777,18 +798,21 @@
         v323: {
             title: "选择课程表进度条 v3.2.3 版本",
             optionDetails: {
-                windows: { icon: "EXE", desc: ["适用于 Windows 系统", "安装包格式：.exe"] },
-                uos: { icon: "7Z", desc: ["适用于统信 UOS 系统", "压缩包格式：.7z"] },
-                android: { icon: "APK", desc: ["适用于 Android 系统（大屏版）", "安装包格式：.apk"] }
+                windows: { icon: "EXE", desc: ["适用于 Windows 系统", "安装包格式：.exe"], sha256: "4f090019493a37093781d412bed5a180c1d114543d1bd2db12ac8a8e4e89c66e" },
+                uos: { icon: "7Z", desc: ["适用于统信 UOS 系统", "压缩包格式：.7z"], sha256: "524f39c245155c017e49280bca5eb4414307f654ac970fc59b8b20922e943cb4" },
+                "uos-elf": { icon: "ELF", desc: ["适用于统信 UOS 系统", "可执行文件格式：ELF"], sha256: "1730a4d71e66dc2f16c9e8623572e7a5e97eac9daaa56a097173bf7d3f78368c" },
+                android: { icon: "APK", desc: ["适用于 Android 系统（大屏版）", "安装包格式：.apk"], sha256: "33c1a157d5c0ce2fec80915cea11f165ed28338f7dcb6dc9f58bc5d4ae15c902" }
             },
             optionHintNotes: {
                 windows: "v323",
                 uos: "v323uos",
+                "uos-elf": "v323uos",
                 android: "v323android"
             },
             downloads: {
                 windows: "https://gitee.com/matthew-ljm/class-schedule/releases/download/v3.2.3/ClassSchedule-v3.2.3-Windows-Installer.exe",
                 uos: "https://gitee.com/matthew-ljm/class-schedule/releases/download/v3.2.3/ClassSchedule-v3.2.3-UOS.7z",
+                "uos-elf": "https://gitee.com/matthew-ljm/class-schedule/releases/download/v3.2.3/ClassSchedule-v3.2.3-UOS-Installer",
                 android: "https://gitee.com/matthew-ljm/class-schedule/releases/download/v3.2.3/ClassSchedule-v3.2.3-Android.apk"
             }
         }
@@ -884,6 +908,16 @@
                 option.querySelector('.option-description').innerHTML = detail.desc.map(function(line) {
                     return '<p>' + line + '</p>';
                 }).join('');
+                const shaEl = option.querySelector('.option-sha256');
+                if (shaEl) {
+                    if (detail.sha256) {
+                        shaEl.textContent = 'SHA256：' + detail.sha256;
+                        shaEl.style.display = '';
+                    } else {
+                        shaEl.textContent = '';
+                        shaEl.style.display = 'none';
+                    }
+                }
             } else {
                 option.style.display = 'none';
                 option.classList.remove('selected');
