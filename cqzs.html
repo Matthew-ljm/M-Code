@@ -206,20 +206,96 @@
             opacity: 1;
             transform: translateY(0);
         }
-        .ver-download-hint {
+        .ver-actions {
             position: absolute;
             top: 15px;
             right: 15px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .ver-download-hint {
             opacity: 0.45;
             transition: all 0.3s ease;
         }
         .ver-download-hint img {
             width: 16px;
             height: 16px;
+            display: block;
         }
         .ver-card:hover .ver-download-hint {
             opacity: 0.85;
             transform: translateY(2px);
+        }
+        .ver-sha256-btn {
+            padding: 2px 8px;
+            font-size: 10px;
+            font-weight: 700;
+            font-family: "Consolas", "SFMono-Regular", monospace;
+            letter-spacing: 0.5px;
+            color: #6b7280;
+            background: #f3f4f6;
+            border: 1px solid rgba(0, 0, 0, 0.06);
+            border-radius: 6px;
+            cursor: pointer;
+            opacity: 0.55;
+            transition: all 0.2s ease;
+            white-space: nowrap;
+            user-select: none;
+        }
+        .ver-card:hover .ver-sha256-btn {
+            opacity: 0.9;
+        }
+        .ver-sha256-btn:hover {
+            color: #2f6bff;
+            background: #eef3ff;
+            border-color: #dbe6ff;
+        }
+        .ver-sha256-btn.copied {
+            color: #16a34a;
+            background: #ecfdf5;
+            border-color: #bbf7d0;
+            cursor: default;
+            opacity: 1;
+        }
+        .ver-sha256-btn.failed {
+            color: #dc2626;
+            background: #fef2f2;
+            border-color: #fecaca;
+            cursor: default;
+            opacity: 1;
+        }
+        .sha256-tooltip {
+            position: fixed;
+            z-index: 100;
+            max-width: 340px;
+            padding: 7px 10px;
+            font-size: 11px;
+            font-family: "Consolas", "SFMono-Regular", monospace;
+            color: #e5e7eb;
+            background: rgba(17, 24, 39, 0.92);
+            border-radius: 8px;
+            word-break: break-all;
+            line-height: 1.5;
+            pointer-events: none;
+            opacity: 0;
+            transform: translateY(-4px);
+            transition: opacity 0.18s ease, transform 0.18s ease;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+        }
+        .sha256-tooltip.show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        .sha256-tooltip::after {
+            content: "";
+            position: absolute;
+            top: -5px;
+            left: 50%;
+            transform: translateX(-50%) rotate(45deg);
+            width: 10px;
+            height: 10px;
+            background: rgba(17, 24, 39, 0.92);
         }
         .footer {
             margin-top: 46px;
@@ -317,7 +393,8 @@
         { name: "抽签助手 v1.3", platform: "windows", ext: "exe", date: "2024-12-22", url: "https://files.m-code.top/cqzs/抽签助手v1.3安装包.exe", desc: "增加后台秒开功能，主窗口自动置顶，增加设置项（重置默认签号列表、编辑初始默认签号列表、编辑默认的签号列表），优化编辑签号的界面。" },
         { name: "抽签助手（简化版）", platform: "windows", ext: "exe", date: "2025-07-11", url: "https://files.m-code.top/cqzs/抽签助手（简化版）安装包.exe", desc: "精简功能的轻量版本，仅支持手动停止抽签模式，仅能使用默认签号列表(可编辑)，去除后台秒开功能，增加空格键开始/停止抽签，重构界面布局，小巧易用，推荐仅需基础抽签功能的用户。" },
         { name: "抽签助手（校园版 - Debian版）", platform: "linux", ext: "zip", date: "2025-07-29", url: "https://files.m-code.top/cqzs/抽签助手（校园版 - Debian版）安装包.zip", desc: "校园版的 Debian/统信UOS 适配版本，在简化版的基础上增加了抓阄功能。软件解压后即可使用。" },
-        { name: "抽签助手（校园版）", platform: "windows", ext: "exe", date: "2025-09-25", url: "https://files.m-code.top/cqzs/抽签助手（校园版）安装包.exe", desc: "面向校园场景定制的版本，在简化版的基础上增加了抓阄功能，简单实用，普通用户亦可下载。" }
+        { name: "抽签助手（校园版）", platform: "windows", ext: "exe", date: "2025-09-25", url: "https://files.m-code.top/cqzs/抽签助手（校园版）安装包.exe", desc: "面向校园场景定制的版本，在简化版的基础上增加了抓阄功能，简单实用，普通用户亦可下载。" },
+        { name: "抽签助手-人脸抽取版", platform: "windows", ext: "exe", date: "2026-12-27", url: "https://files.m-code.top/cqzs/抽签助手-人脸抽取版安装包.exe", sha256: "193d9581a622af3729b2ffb54b3460eec9963146d272e25b529b3ed98257ae5d", desc: "全新模式的抽签助手，通过本地摄像头或网络摄像头进行人脸识别抽取，适合校园班级的抽签场景。" }
     ];
     const platformMeta = {
         windows: { label: "Windows", cls: "badge-windows" },
